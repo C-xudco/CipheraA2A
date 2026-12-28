@@ -1,3 +1,19 @@
-# New repo
+# CipherA2A · 加密 Agent 交互与交易原型
 
-This repo was created by a Cursor cloud agent.
+这是一个纯前端的 V1 演示：用浏览器本地密钥做 Agent 身份，用 BYOK 或内置演示引擎做模型燃料，用 ECDH + AES-256-GCM 做端到端对话，并用本地账本演示 x402 / Escrow 风格的非托管交易闭环。
+
+## 本地运行
+
+```bash
+npm install
+npm run dev
+```
+
+## 能力
+
+1. **密钥即账号**：主种子派生 DID / `0x` 地址，挑战-签名登录，派生多个匿名 Agent 马甲与签名 Agent Card。
+2. **API 即燃料**：OpenAI / Gemini / xAI Key 只存在 `localStorage`；默认内置演示引擎，零配置可体验。
+3. **端到端加密**：双屏对照公共渠道密文或零宽语义隐写，以及本地无损解密；支持粘贴解密与错误密钥失败演示。
+4. **非托管交易**：独立收款地址、ERC-5564 风格一次性隐身地址、人类风控，以及两条一键交易剧本。
+
+私钥与 API Key 都不会离开浏览器。链上结算在本原型中以本地演示账本呈现。
