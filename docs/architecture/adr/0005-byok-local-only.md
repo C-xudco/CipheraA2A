@@ -13,7 +13,7 @@
 
 ## 2. 决策
 
-默认使用 Demo Provider。BYOK Key 只保存在浏览器。真实厂商适配器从浏览器直连；失败时回退 Demo Provider。项目不提供代持 Key 的后端。
+默认使用 Demo Provider。BYOK Key 保存在浏览器，不发送到项目方服务器。真实厂商适配器从浏览器直连；成功时该厂商会收到 Key 和提示词。失败时回退 Demo Provider。项目不提供代持 Key 的后端。
 
 ## 3. 后果
 

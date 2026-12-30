@@ -57,6 +57,7 @@ sequenceDiagram
 3. 可选地把报文打包进日常中文隐写文本。
 4. Transport 投递信封。当前 local 实现只在本页内投递。
 5. 接收方先验签，再确认自己是指定接收方，最后解密。
+6. 0.2.0 的发送与解密都发生在同一浏览器。`encryptMessage()` 会从同一主种子加载接收方本地密钥，用于完成本页演示。这不代表远程接收方已经独立持钥。
 
 ## 3. x402 支付
 
@@ -67,7 +68,7 @@ sequenceDiagram
   participant Seller
   participant Ledger
   Buyer->>Seller: RFQ
-  Seller-->>Buyer: HTTP 402 Quote
+  Seller-->>Buyer: 本地模拟 HTTP 402 Quote
   Buyer->>Risk: evaluateRisk(0.05)
   Risk-->>Buyer: auto-pay allowed
   Buyer->>Buyer: 签名 PaymentIntent

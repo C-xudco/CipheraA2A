@@ -32,7 +32,7 @@ export async function runAgentEngine(opts: {
     return {
       text: result.text,
       engineUsed: opts.agent.engine,
-      note: `${ENGINE_LABEL[opts.agent.engine]} 已在浏览器本地直连。API Key 未离开 localStorage。`,
+      note: `${ENGINE_LABEL[opts.agent.engine]} 已由浏览器直连。API Key 未发送到 CipherA2A 项目服务器，但已随请求发给该厂商。`,
     }
   } catch {
     const result = await demo.complete({ agent: opts.agent, prompt: opts.prompt })

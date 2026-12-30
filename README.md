@@ -15,7 +15,7 @@ CipherA2A 是一个可自托管的研究原型，用来验证 Crypto-Native 的 
 ## 1. 功能
 
 1. **密钥即账号**：浏览器本地生成主种子，HKDF 派生 DID / `0x` 地址，完成挑战-签名登录，并派生多个匿名 Agent 马甲与签名 Agent Card。
-2. **API 即燃料**：默认内置演示引擎；OpenAI / Gemini / xAI Key 只保存在本机 `localStorage`。切换引擎不改变身份、会话或声誉。
+2. **API 即燃料**：默认内置演示引擎；OpenAI / Gemini / xAI Key 保存在本机 `localStorage`。成功直连时，浏览器会把 Key 和提示词发给对应厂商。切换引擎不改变身份、会话或声誉。
 3. **端到端加密**：ECDH P-256 + AES-256-GCM + ECDSA 签名。双屏对照公共渠道密文或零宽语义隐写，以及本地无损解密。支持粘贴解密与错误密钥失败演示。
 4. **非托管交易演示**：独立收款地址、ERC-5564 风格一次性隐身地址、人类风控限额，以及 x402 / Escrow 两条剧本。
 
@@ -111,13 +111,14 @@ flowchart LR
 
 ## 8. 文档
 
-| 入口                                                           | 内容           |
-| -------------------------------------------------------------- | -------------- |
-| [docs/README.md](docs/README.md)                               | 文档索引       |
-| [docs/requirements/prd.md](docs/requirements/prd.md)           | PRD            |
-| [docs/architecture/overview.md](docs/architecture/overview.md) | 架构与依赖规则 |
-| [docs/development/setup.md](docs/development/setup.md)         | 本地开发       |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                             | 贡献指南       |
+| 入口                                                           | 内容                           |
+| -------------------------------------------------------------- | ------------------------------ |
+| [docs/README.md](docs/README.md)                               | 文档索引                       |
+| [docs/requirements/prd.md](docs/requirements/prd.md)           | PRD                            |
+| [docs/architecture/overview.md](docs/architecture/overview.md) | 架构与依赖规则                 |
+| [docs/development/setup.md](docs/development/setup.md)         | 本地开发                       |
+| [docs/product/README.md](docs/product/README.md)               | 产品介绍、使用、风险、隐私模板 |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                             | 贡献指南                       |
 
 ## 9. 免责声明
 

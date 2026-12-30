@@ -12,8 +12,9 @@ export function EnginePanel(props: {
       <div>
         <h2>本地 BYOK 模型引擎</h2>
         <p className="lead">
-          API Key 只写入浏览器 localStorage，不会上传到任何服务器。切换引擎只更换燃料，不改变
-          DID、会话历史或声誉。
+          API Key 保存在浏览器 localStorage，不会发送到 CipherA2A
+          项目服务器。若选择真实厂商并成功直连，浏览器会把该 Key
+          和提示词发给对应厂商。切换引擎只更换燃料，不改变 DID、会话历史或声誉。
         </p>
       </div>
       <div className="notice">

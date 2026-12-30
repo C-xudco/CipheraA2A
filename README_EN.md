@@ -15,7 +15,7 @@ Version 0.2.0 refactors the V1 interactive prototype into a modular open-source 
 ## 1. Features
 
 1. **Key-as-account**: local master seed, HKDF-derived DID / `0x` address, challenge-signature login, anonymous Agent personas, and signed Agent Cards.
-2. **API-as-fuel**: built-in demo engine by default; OpenAI / Gemini / xAI keys stay in `localStorage`. Switching engines does not change identity, session history, or reputation.
+2. **API-as-fuel**: built-in demo engine by default; OpenAI / Gemini / xAI keys are stored in `localStorage`. A successful direct call sends the key and prompt to that provider. Switching engines does not change identity, session history, or reputation.
 3. **E2EE**: ECDH P-256 + AES-256-GCM + ECDSA signatures, split public/local views, zero-width Chinese steganography, paste decoding, and wrong-key rejection.
 4. **Commerce demo**: per-agent receiving addresses, ERC-5564-style stealth addresses, human spend limits, and x402 / escrow playbooks.
 
@@ -39,7 +39,7 @@ No API key is required for the default demo path.
 | `npm run build`   | Produce static `dist/` assets |
 | `npm run preview` | Preview the production build  |
 
-Local setup: [docs/development/setup.md](docs/development/setup.md). Self-hosting: [docs/development/self-hosting.md](docs/development/self-hosting.md).
+Local setup: [docs/development/setup.md](docs/development/setup.md). Self-hosting: [docs/development/self-hosting.md](docs/development/self-hosting.md). Product docs (Simplified Chinese): [docs/product/README.md](docs/product/README.md).
 
 ## 4. Architecture
 
@@ -80,6 +80,10 @@ The composition root is `src/app/runtime.ts`. UI code does not construct transpo
 
 This is a research prototype, not a production messenger or payment product. Balances, HTTP 402 payments, escrow locks, and transaction hashes come from a local demo ledger. Do not send real assets to demo addresses. The cryptographic code is for teaching and research and has not been independently audited.
 
-## 8. Contributing and license
+## 8. Product documents
+
+User-facing product documents are in Simplified Chinese under [docs/product/README.md](docs/product/README.md): introduction, feature matrix, user guide, risks, privacy-policy template, future work, and the MIT iteration statement.
+
+## 9. Contributing and license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Licensed under the [MIT License](LICENSE).

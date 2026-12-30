@@ -46,7 +46,7 @@ export function CommercePanel(props: {
         `临时公告公钥：${shortHex(payment.ephemeralPubHex, 16, 12)}`,
         `view tag：${payment.viewTag}`,
         recovered.stealthAddress === payment.stealthAddress
-          ? '接收方已用查看密钥本地还原该地址，资金不会进入平台资金池。'
+          ? '接收方已用查看密钥本地还原该地址。当前没有真实资金转移，也不会进入任何平台资金池。'
           : '还原校验失败',
       ].join('\n'),
     )
@@ -114,7 +114,7 @@ export function CommercePanel(props: {
     const agents = runtime.ledger.settle(vault.agents, buyer.id, analyst.id, amount, true)
     current = applyEvent(current, {
       type: 'settle',
-      note: '买方自动验收通过，卖方声誉 +1。资金点对点进入隐身地址。',
+      note: '买方自动验收通过，卖方声誉 +1。演示账本已更新；没有真实链上转账。',
     })
     setRun(current)
     props.onVault({
@@ -224,8 +224,8 @@ export function CommercePanel(props: {
       <div>
         <h2>非托管隐私收款与交易闭环</h2>
         <p className="lead">
-          每个 Agent 都有独立 HD
-          派生收款地址。付款可再生成一次性隐身地址，结算路径是点对点的，不经过平台资金池。
+          每个 Agent
+          都有独立派生收款地址。付款可再生成一次性隐身地址。当前结算只改本地演示账本，不发生真实转账，也不经过平台资金池。
         </p>
       </div>
 
@@ -348,7 +348,7 @@ export function CommercePanel(props: {
         <div className="modal-backdrop">
           <div className="modal-card stack">
             <h3>人类二次确认</h3>
-            <p>该笔 2.00 USDC 超过当前单笔自动限额。确认后才会托管锁单，资金仍不会进入平台账户。</p>
+            <p>该笔 2.00 USDC 超过当前单笔自动限额。确认后才会在本地演示账本中托管锁单，不会发生真实扣款。</p>
             <div className="row">
               <button
                 className="btn primary"

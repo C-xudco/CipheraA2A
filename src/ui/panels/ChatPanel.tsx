@@ -100,8 +100,8 @@ export function ChatPanel(props: {
       <div>
         <h2>端到端加密 A2A 对话</h2>
         <p className="lead">
-          左侧是微信 / X / 中继网络能看到的公共渠道；右侧是对方 Agent 在本地 Skill 中验签并 AES-256-GCM
-          解密后的结果。
+          左侧是本页模拟的公共渠道视图，用来对照密文或隐写文本；右侧是同一浏览器内按接收方密钥验签并
+          AES-256-GCM 解密后的结果。当前没有接入微信、X 或远程 Relay。
         </p>
       </div>
       <div className="grid-3">
@@ -165,7 +165,7 @@ export function ChatPanel(props: {
             </div>
           </header>
           <div className="pane-body">
-            {!packet ? <p className="muted">发送一条消息后，这里会出现中继网络看到的内容。</p> : null}
+            {!packet ? <p className="muted">发送一条消息后，这里会出现本页模拟公共渠道看到的内容。</p> : null}
             {packet && view === 'raw' ? (
               <div>
                 <p className="small muted">IV + AES-GCM ciphertext + ECDSA signature</p>

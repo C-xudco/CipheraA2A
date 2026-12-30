@@ -78,7 +78,7 @@ export default function App() {
           <p className="brand-kicker">CipherA2A Protocol Prototype</p>
           <h1>CipherA2A · 加密 Agent 交互与交易原型</h1>
           <p>
-            本地密钥生成身份，模型 Key 只做燃料。Agent 之间用 ECDH + AES-256-GCM 对话，资金按地址点对点结算。
+            本地密钥生成身份，模型 Key 只做燃料。Agent 之间用 ECDH + AES-256-GCM 对话。支付与地址为本地演示。
           </p>
         </div>
         <div className="status-pills">
