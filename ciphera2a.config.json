@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "app": {
+    "name": "CipherA2A",
+    "locale": "zh-CN",
+    "protocol": "ECDH-P256 + AES-256-GCM + 零宽隐写"
+  },
+  "runtime": {
+    "transport": "local",
+    "ledger": "demo-ledger",
+    "defaultProvider": "demo"
+  },
+  "storage": {
+    "vaultKey": "ciphera2a.vault.v1"
+  },
+  "riskDefaults": {
+    "perTxLimit": 1,
+    "dailyLimit": 5,
+    "requireHumanApproval": true
+  },
+  "demo": {
+    "buyerBalance": 10,
+    "defaultBalance": 2.5,
+    "x402Amount": 0.05,
+    "escrowAmount": 2,
+    "stepDelayMs": 450
+  },
+  "providers": {
+    "openai": {
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-4o-mini"
+    },
+    "gemini": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "model": "gemini-2.0-flash"
+    },
+    "xai": {
+      "baseUrl": "https://api.x.ai/v1",
+      "model": "grok-2-latest"
+    }
+  }
+}
